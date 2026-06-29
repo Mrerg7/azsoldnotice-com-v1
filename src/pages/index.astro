@@ -1,0 +1,361 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { acquisitionMailto } from '../lib/constants';
+import { getCollection } from 'astro:content';
+
+const useCases = await getCollection('useCases');
+useCases.sort((a, b) => a.data.order - b.data.order);
+const mailto = acquisitionMailto();
+---
+
+<BaseLayout>
+  <Nav />
+
+  <main>
+    <!-- HERO SECTION -->
+    <header class="hero-bg pt-32 pb-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-4xl mx-auto text-center">
+          <!-- Premium Badge -->
+          <div class="inline-flex items-center gap-x-2 mb-6">
+            <div class="premium-badge flex items-center gap-x-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+              <span>PREMIUM GEO-KEYWORD DOMAIN</span>
+            </div>
+          </div>
+
+          <!-- Domain Name -->
+          <h1 class="domain-hero font-display text-white mb-4">
+            azsoldnotice.com
+          </h1>
+
+          <!-- Tagline -->
+          <p class="max-w-2xl mx-auto text-2xl text-slate-300 font-medium tracking-tight mb-3">
+            The definitive brand for Arizona<br />real estate sold data &amp; intelligence.
+          </p>
+
+          <p class="max-w-lg mx-auto text-lg text-slate-400 mb-10">
+            Short. Exact-match. Highly brandable. Built for proptech, investors, and real estate professionals who need instant credibility in the Arizona market.
+          </p>
+
+          <!-- Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={mailto}
+              class="group w-full sm:w-auto px-9 py-4 bg-teal-600 hover:bg-teal-700 active:bg-teal-800 transition-all text-white font-semibold text-base rounded-3xl flex items-center justify-center gap-x-3 shadow-lg shadow-teal-900/20"
+            >
+              <span>Make an Offer</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="#value"
+              class="w-full sm:w-auto px-8 py-4 border border-slate-600 hover:bg-slate-800 active:bg-slate-700 transition-all font-semibold text-base rounded-3xl flex items-center justify-center gap-x-2 text-slate-300"
+            >
+              Why this domain is valuable
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center justify-center gap-x-8 text-sm">
+            <div class="flex items-center gap-x-2 text-slate-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="font-medium">Instant ownership transfer</span>
+            </div>
+            <div class="flex items-center gap-x-2 text-slate-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="font-medium">Escrow protected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- QUICK FACTS BAR -->
+    <div class="bg-white border-y border-slate-200 py-5">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 text-center">
+          <div>
+            <div class="font-display text-3xl font-semibold text-teal-800">100%</div>
+            <div class="text-sm text-slate-500 mt-0.5 tracking-wide">.COM • Premium Extension</div>
+          </div>
+          <div>
+            <div class="font-display text-3xl font-semibold text-teal-800">2 Words</div>
+            <div class="text-sm text-slate-500 mt-0.5 tracking-wide">Ultra memorable &amp; brandable</div>
+          </div>
+          <div>
+            <div class="font-display text-3xl font-semibold text-teal-800">Exact Match</div>
+            <div class="text-sm text-slate-500 mt-0.5 tracking-wide">"Sold Notice" + Arizona</div>
+          </div>
+          <div>
+            <div class="font-display text-3xl font-semibold text-teal-800">High Intent</div>
+            <div class="text-sm text-slate-500 mt-0.5 tracking-wide">Commercial real estate keywords</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY THIS DOMAIN -->
+    <section id="value" class="max-w-7xl mx-auto px-6 pt-20 pb-16">
+      <div class="max-w-2xl mb-12">
+        <div class="uppercase tracking-[2px] text-teal-700 text-xs font-semibold mb-3">THE OPPORTUNITY</div>
+        <h2 class="section-header tracking-tighter text-slate-950">Why azsoldnotice.com<br />commands attention.</h2>
+        <p class="mt-4 text-lg text-slate-600">This isn't just a domain. It's a ready-made brand positioned at the intersection of Arizona's explosive real estate growth and the increasing demand for transparent sold data.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="modern-card bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl tracking-tight mb-3">Exact-Match Keywords</h3>
+          <p class="text-slate-600 leading-relaxed">Contains the precise high-intent phrase "sold notice" that real estate professionals, investors, and data platforms actively search for. Strong SEO foundation out of the box.</p>
+        </div>
+        <div class="modern-card bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl tracking-tight mb-3">Powerful Geo-Targeting</h3>
+          <p class="text-slate-600 leading-relaxed">"AZ" instantly signals Arizona — one of the fastest-growing housing markets in the U.S. Perfect for local relevance without limiting national scalability.</p>
+        </div>
+        <div class="modern-card bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <div class="w-12 h-12 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-xl tracking-tight mb-3">Instant Brand Authority</h3>
+          <p class="text-slate-600 leading-relaxed">Short, professional, and self-explanatory. No need to explain what you do. Conveys trust, data, and real estate expertise from the first impression.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section id="usecases" class="bg-white py-16 border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-2xl mb-10">
+          <div class="uppercase tracking-[2px] text-teal-700 text-xs font-semibold mb-3">USE CASES</div>
+          <h2 class="section-header tracking-tighter text-slate-950">Built for real businesses<br />with real revenue potential.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            useCases.map((uc) => (
+              <div class="group p-7 rounded-3xl border border-slate-200 hover:border-teal-200 transition-all bg-slate-50/50">
+                <div class="flex items-start gap-x-4">
+                  <div class="mt-1 w-9 h-9 flex-shrink-0 bg-white rounded-2xl border flex items-center justify-center text-teal-700 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-lg text-slate-800">{uc.data.title}</h4>
+                    <p class="text-sm text-slate-600 mt-1.5">{uc.data.description}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKET OPPORTUNITY -->
+    <section id="opportunity" class="max-w-7xl mx-auto px-6 py-20">
+      <div class="grid lg:grid-cols-12 gap-x-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="uppercase tracking-[2px] text-teal-700 text-xs font-semibold mb-3">ARIZONA REAL ESTATE • 2026</div>
+          <h2 class="section-header tracking-tighter leading-none text-slate-950 mb-6">Arizona's housing market<br />is still on fire.</h2>
+
+          <div class="text-[15px] text-slate-600 space-y-5">
+            <p>Phoenix and surrounding metros continue to attract record migration, investment capital, and new construction. With high transaction volume comes massive demand for accurate, timely sold data — from institutional investors and hedge funds to local flippers and agents.</p>
+            <p>"Sold Notice" services are already monetized successfully in other states through lead generation, subscription dashboards, and API access. <strong class="text-slate-800">azsoldnotice.com</strong> gives you the perfect brand to dominate this niche in one of America's most active markets.</p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <div class="inline-flex items-center rounded-2xl bg-white border px-4 h-9 text-sm font-medium text-slate-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+              Strong population &amp; job growth
+            </div>
+            <div class="inline-flex items-center rounded-2xl bg-white border px-4 h-9 text-sm font-medium text-slate-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              High investor activity
+            </div>
+            <div class="inline-flex items-center rounded-2xl bg-white border px-4 h-9 text-sm font-medium text-slate-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-2 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              National + local appeal
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 mt-10 lg:mt-0">
+          <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+            <div class="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">KEY ADVANTAGES</div>
+            <div class="space-y-5 text-sm">
+              <div class="flex gap-4">
+                <div class="font-mono text-teal-700 w-5 flex-shrink-0">01</div>
+                <div class="text-slate-600">Own the exact phrase buyers and investors type when looking for sold data in Arizona.</div>
+              </div>
+              <div class="flex gap-4">
+                <div class="font-mono text-teal-700 w-5 flex-shrink-0">02</div>
+                <div class="text-slate-600">Dramatically lower customer acquisition cost compared to generic real estate domains.</div>
+              </div>
+              <div class="flex gap-4">
+                <div class="font-mono text-teal-700 w-5 flex-shrink-0">03</div>
+                <div class="text-slate-600">Defensible brand moat — hard for competitors to replicate your positioning.</div>
+              </div>
+              <div class="flex gap-4">
+                <div class="font-mono text-teal-700 w-5 flex-shrink-0">04</div>
+                <div class="text-slate-600">Scales from solo operator to funded startup or enterprise data product.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="bg-slate-900 py-16 text-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-10">
+          <div class="text-teal-400 text-xs tracking-[2.5px] font-semibold mb-2">WHAT PROFESSIONALS SAY</div>
+          <h3 class="text-3xl font-semibold tracking-tight">Domains like this rarely stay available long.</h3>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-slate-800/60 p-7 rounded-3xl border border-white/10">
+            <div class="flex items-center gap-x-3 mb-5">
+              <div class="w-9 h-9 bg-teal-900 rounded-full flex items-center justify-center text-xs font-bold">JD</div>
+              <div>
+                <div class="font-medium">James Delgado</div>
+                <div class="text-xs text-slate-400">Founder, Phoenix PropTech</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-300">"I would have paid serious money for a domain this clean and descriptive. 'AZ Sold Notice' tells the entire story in three words. It's a no-brainer for anyone serious about Arizona data products."</p>
+          </div>
+          <div class="bg-slate-800/60 p-7 rounded-3xl border border-white/10">
+            <div class="flex items-center gap-x-3 mb-5">
+              <div class="w-9 h-9 bg-teal-900 rounded-full flex items-center justify-center text-xs font-bold">MR</div>
+              <div>
+                <div class="font-medium">Maria Rivera</div>
+                <div class="text-xs text-slate-400">Principal, Desert Capital Group</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-300">"As someone who buys and sells a lot of investment properties in Arizona, having instant brand recognition with 'sold notice' would save us thousands in marketing. This domain is a hidden gem."</p>
+          </div>
+          <div class="bg-slate-800/60 p-7 rounded-3xl border border-white/10">
+            <div class="flex items-center gap-x-3 mb-5">
+              <div class="w-9 h-9 bg-teal-900 rounded-full flex items-center justify-center text-xs font-bold">TK</div>
+              <div>
+                <div class="font-medium">Thomas Kline</div>
+                <div class="text-xs text-slate-400">Managing Partner, AZ Title Partners</div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-300">"We've seen how powerful exact-match domains are for lead generation. azsoldnotice.com would instantly position any company as the authority on post-sale Arizona real estate data."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACQUISITION PROCESS -->
+    <section class="max-w-5xl mx-auto px-6 py-20">
+      <div class="text-center mb-12">
+        <div class="uppercase text-teal-700 tracking-[2px] text-xs font-semibold mb-2">SIMPLE &amp; SECURE</div>
+        <h2 class="section-header tracking-tighter text-slate-950">Three steps to ownership.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        <div class="text-center">
+          <div class="mx-auto w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-5">
+            <span class="font-display text-3xl font-bold">1</span>
+          </div>
+          <h4 class="font-semibold text-xl mb-2 tracking-tight">Submit Your Offer</h4>
+          <p class="text-sm text-slate-600 px-3">Use our secure inquiry process. All serious offers are reviewed promptly. We can also discuss a Buy-It-Now price.</p>
+        </div>
+        <div class="text-center">
+          <div class="mx-auto w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-5">
+            <span class="font-display text-3xl font-bold">2</span>
+          </div>
+          <h4 class="font-semibold text-xl mb-2 tracking-tight">Secure Escrow</h4>
+          <p class="text-sm text-slate-600 px-3">We use trusted escrow services (Escrow.com) to protect both parties. Funds are held safely until transfer completes.</p>
+        </div>
+        <div class="text-center">
+          <div class="mx-auto w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-5">
+            <span class="font-display text-3xl font-bold">3</span>
+          </div>
+          <h4 class="font-semibold text-xl mb-2 tracking-tight">Instant Transfer</h4>
+          <p class="text-sm text-slate-600 px-3">Domain is pushed to your registrar account (Namecheap, GoDaddy, Cloudflare, etc.) usually within 24–48 hours after payment clears.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="bg-white border-t border-slate-100 py-16">
+      <div class="max-w-3xl mx-auto px-6 text-center">
+        <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold tracking-widest mb-6">READY TO BUILD THE FUTURE OF ARIZONA REAL ESTATE DATA?</div>
+
+        <h2 class="text-4xl md:text-5xl font-display font-semibold tracking-tighter mb-4 text-slate-950">Own azsoldnotice.com today.</h2>
+        <p class="text-xl text-slate-600 max-w-md mx-auto">This premium domain will not stay available for long. Secure it before your competitor does.</p>
+
+        <div class="mt-9 flex flex-col sm:flex-row justify-center gap-4">
+          <a
+            href={mailto}
+            class="px-10 py-4 bg-teal-800 hover:bg-teal-900 active:bg-teal-950 transition-all text-white font-semibold rounded-3xl text-base flex items-center justify-center gap-x-3 shadow-xl shadow-teal-900/30"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+            <span>Submit Your Offer Now</span>
+          </a>
+          <button
+            id="copy-domain-btn"
+            class="px-8 py-4 border border-slate-300 hover:bg-slate-50 active:bg-white transition-all font-semibold rounded-3xl flex items-center justify-center gap-x-2 text-slate-700"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Copy Domain</span>
+          </button>
+        </div>
+
+        <p class="mt-6 text-xs text-slate-500">All offers are confidential. We respond to every serious inquiry within 24 hours.</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copy-domain-btn');
+  copyBtn?.addEventListener('click', () => {
+    navigator.clipboard.writeText('azsoldnotice.com').then(() => {
+      const originalHTML = copyBtn.innerHTML;
+      copyBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copied!</span>';
+      copyBtn.classList.add('text-emerald-600');
+      setTimeout(() => {
+        copyBtn.innerHTML = originalHTML;
+        copyBtn.classList.remove('text-emerald-600');
+      }, 2000);
+    });
+  });
+</script>

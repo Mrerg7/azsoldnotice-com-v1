@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — azsoldnotice.com"
+  description="The page you were looking for could not be found. Explore azsoldnotice.com — the premium domain for Arizona real estate sold notice data."
+  noindex={true}
+>
+  <main class="min-h-screen flex items-center justify-center px-6 pt-20">
+    <div class="text-center max-w-lg">
+      <div
+        class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-slate-100 border border-slate-200 mb-8"
+      >
+        <span class="text-4xl font-display text-slate-400">404</span>
+      </div>
+      <h1 class="text-3xl font-semibold tracking-tight mb-4 text-slate-900">Page not found</h1>
+      <p class="text-slate-600 mb-8">
+        The page you were looking for doesn't exist or has been moved. The domain
+        azsoldnotice.com is available for acquisition.
+      </p>
+      <a
+        href="/"
+        class="inline-flex items-center justify-center px-8 py-3.5 rounded-2xl bg-teal-800 text-white font-semibold hover:bg-teal-900 transition-all"
+      >
+        Return Home
+      </a>
+    </div>
+  </main>
+</BaseLayout>
