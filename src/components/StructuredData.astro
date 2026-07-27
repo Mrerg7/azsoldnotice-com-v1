@@ -46,6 +46,12 @@ const product = {
   description:
     'Premium domain for Arizona real estate sold notice data, investor alerts, and proptech solutions. A rare, high-value geo-keyword domain ready for immediate transfer.',
   category: 'Domain Name',
+  image: HERO_IMAGE_URL,
+  brand: {
+    '@type': 'Brand',
+    name: 'azsoldnotice.com',
+  },
+  sku: 'azsoldnotice.com',
   offers: {
     '@type': 'Offer',
     availability: 'https://schema.org/InStock',
@@ -89,12 +95,7 @@ const product = {
       returnMethod: 'https://schema.org/ReturnByMail',
       returnFees: 'https://schema.org/FreeReturn',
       applicableCountry: 'US',
-      merchantReturnDays: {
-        '@type': 'QuantitativeValue',
-        minValue: 0,
-        maxValue: 0,
-        unitCode: 'd',
-      },
+      merchantReturnDays: 0,
     },
   },
 };
