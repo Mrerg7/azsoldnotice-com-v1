@@ -2,105 +2,146 @@
 import {
   SITE_URL,
   SITE_NAME,
-  HERO_IMAGE_URL,
+  OG_IMAGE_URL,
+  LOGO_IMAGE_URL,
   ACQUISITION_EMAIL,
+  DOMAIN_PRICE_USD,
 } from '../lib/constants';
+import { FAQS } from '../lib/faq';
 
 const description =
-  'Own azsoldnotice.com — the premium, keyword-rich .com domain for Arizona sold properties, real estate data platforms, investor alerts, and proptech solutions. Clean, brandable, and high-converting.';
+  'Own azsoldnotice.com — the exact-match .com domain for Arizona sold-data, investor alerts, and proptech. Buy-it-now $14,997, escrow-protected transfer.';
 
-const webPage = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: `${SITE_NAME} • Premium Arizona Real Estate Domain For Sale`,
-  description,
-  url: SITE_URL,
-  inLanguage: 'en-US',
-  primaryImageOfPage: {
-    '@type': 'ImageObject',
-    url: HERO_IMAGE_URL,
-    contentUrl: HERO_IMAGE_URL,
-  },
-  about: {
-    '@type': 'Thing',
-    name: 'Arizona Real Estate Sold Notice Domain',
-    description:
-      'Premium domain name asset for Arizona real estate sold data, investor alerts, and proptech platforms.',
-  },
-};
+const websiteId = `${SITE_URL}/#website`;
+const webPageId = `${SITE_URL}/#webpage`;
+const imageId = `${SITE_URL}/#primaryimage`;
+const organizationId = `${SITE_URL}/#organization`;
+const productId = `${SITE_URL}/#product`;
+const offerId = `${SITE_URL}/#offer`;
 
-const organization = {
+const graph = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SITE_NAME,
-  url: SITE_URL,
-  email: ACQUISITION_EMAIL,
-  logo: HERO_IMAGE_URL,
-  description,
-};
-
-const product = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'azsoldnotice.com domain name',
-  description:
-    'Premium domain for Arizona real estate sold notice data, investor alerts, and proptech solutions. A rare, high-value geo-keyword domain ready for immediate transfer.',
-  category: 'Domain Name',
-  image: HERO_IMAGE_URL,
-  brand: {
-    '@type': 'Brand',
-    name: 'azsoldnotice.com',
-  },
-  sku: 'azsoldnotice.com',
-  offers: {
-    '@type': 'Offer',
-    availability: 'https://schema.org/InStock',
-    price: '14997',
-    priceCurrency: 'USD',
-    seller: {
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description,
+      inLanguage: 'en-US',
+      publisher: { '@id': organizationId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': webPageId,
+      url: SITE_URL,
+      name: `${SITE_NAME} • Premium Arizona Real Estate Domain For Sale`,
+      description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': websiteId },
+      primaryImageOfPage: { '@id': imageId },
+      about: { '@id': productId },
+    },
+    {
+      '@type': 'ImageObject',
+      '@id': imageId,
+      url: OG_IMAGE_URL,
+      contentUrl: OG_IMAGE_URL,
+      width: 1200,
+      height: 630,
+      caption: `${SITE_NAME} — premium Arizona real estate domain for sale`,
+    },
+    {
       '@type': 'Organization',
+      '@id': organizationId,
+      name: SITE_NAME,
+      url: SITE_URL,
       email: ACQUISITION_EMAIL,
-    },
-    url: `mailto:${ACQUISITION_EMAIL}`,
-    shippingDetails: {
-      '@type': 'OfferShippingDetails',
-      shippingRate: {
-        '@type': 'MonetaryAmount',
-        value: '0.00',
-        currency: 'USD',
+      logo: {
+        '@type': 'ImageObject',
+        url: LOGO_IMAGE_URL,
+        width: 512,
+        height: 512,
       },
-      deliveryTime: {
-        '@type': 'ShippingDeliveryTime',
-        handlingTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 1,
-          unitCode: 'd',
+      description,
+    },
+    {
+      '@type': 'Product',
+      '@id': productId,
+      name: 'azsoldnotice.com domain name',
+      description:
+        'Premium domain for Arizona real estate sold notice data, investor alerts, and proptech solutions. A rare, high-value geo-keyword domain ready for immediate transfer.',
+      category: 'Domain Name',
+      image: [OG_IMAGE_URL],
+      brand: {
+        '@type': 'Brand',
+        name: 'azsoldnotice.com',
+      },
+      sku: 'azsoldnotice.com',
+      offers: {
+        '@id': offerId,
+      },
+    },
+    {
+      '@type': 'Offer',
+      '@id': offerId,
+      url: SITE_URL,
+      priceCurrency: 'USD',
+      price: DOMAIN_PRICE_USD,
+      availability: 'https://schema.org/InStock',
+      priceValidUntil: '2027-09-25',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@id': organizationId },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '0.00',
+          currency: 'USD',
         },
-        transitTime: {
-          '@type': 'QuantitativeValue',
-          minValue: 0,
-          maxValue: 0,
-          unitCode: 'd',
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'd',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'd',
+          },
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'US',
         },
       },
-      shippingDestination: {
-        '@type': 'DefinedRegion',
-        addressCountry: 'US',
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/FreeReturn',
+        applicableCountry: 'US',
+        merchantReturnDays: 0,
       },
     },
-    hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-      returnMethod: 'https://schema.org/ReturnByMail',
-      returnFees: 'https://schema.org/FreeReturn',
-      applicableCountry: 'US',
-      merchantReturnDays: 0,
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.answer,
+        },
+      })),
     },
-  },
+  ],
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(webPage)} />
-<script type="application/ld+json" set:html={JSON.stringify(organization)} />
-<script type="application/ld+json" set:html={JSON.stringify(product)} />
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

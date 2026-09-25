@@ -1,7 +1,13 @@
 ---
 import '../styles/global.css';
 import StructuredData from '../components/StructuredData.astro';
-import { SITE_NAME, HERO_IMAGE_URL } from '../lib/constants';
+import {
+  SITE_NAME,
+  OG_IMAGE_URL,
+  LOGO_IMAGE_URL,
+  DOMAIN_PRICE_DISPLAY,
+  acquisitionMailto,
+} from '../lib/constants';
 
 interface Props {
   title?: string;
@@ -11,12 +17,13 @@ interface Props {
 
 const {
   title = `${SITE_NAME} • Premium Arizona Real Estate Domain For Sale`,
-  description = 'Own azsoldnotice.com — the premium, keyword-rich .com domain for Arizona sold properties, real estate data platforms, investor alerts, and proptech solutions. Clean, brandable, and high-converting.',
+  description = 'Own azsoldnotice.com — the exact-match .com domain for Arizona sold-data, investor alerts, and proptech. Buy-it-now $14,997, escrow-protected transfer.',
   noindex = false,
 } = Astro.props;
 
 const canonical = Astro.url.href;
-const ogImage = HERO_IMAGE_URL;
+const ogImage = OG_IMAGE_URL;
+const stickyMailto = acquisitionMailto();
 ---
 
 <!doctype html>
@@ -64,18 +71,49 @@ const ogImage = HERO_IMAGE_URL;
     <meta name="twitter:image:alt" content="azsoldnotice.com" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="apple-touch-icon" href={LOGO_IMAGE_URL} />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/Inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <link rel="preconnect" href="https://imagedelivery.net" />
+    <link
+      rel="preload"
+      href="/fonts/SpaceGrotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <StructuredData />
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased">
     <slot />
+
+    <!-- Mobile sticky acquisition CTA -->
+    <div
+      id="sticky-cta"
+      class="fixed bottom-0 inset-x-0 z-30 md:hidden border-t border-slate-200 bg-white/95 backdrop-blur px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)]"
+    >
+      <div class="min-w-0">
+        <div class="text-[11px] text-slate-500 leading-tight truncate">
+          azsoldnotice.com
+        </div>
+        <div class="text-sm font-semibold text-slate-900 leading-tight">
+          {DOMAIN_PRICE_DISPLAY} <span class="font-normal text-slate-500">BIN</span>
+        </div>
+      </div>
+      <a
+        href={stickyMailto}
+        class="shrink-0 px-6 py-3 bg-teal-800 hover:bg-teal-900 active:bg-teal-950 transition-all text-white text-sm font-semibold rounded-2xl shadow-sm"
+      >
+        Make an Offer
+      </a>
+    </div>
+    <div class="h-[72px] bg-slate-900 md:hidden" aria-hidden="true"></div>
+
     <script>
       const nav = document.getElementById('nav');
       if (nav) {

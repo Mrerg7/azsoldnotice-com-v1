@@ -3,6 +3,7 @@ import {
   SITE_NAME,
   ACQUISITION_EMAIL,
   DISCLAIMER,
+  DOMAIN_PRICE_DISPLAY,
   acquisitionMailto,
 } from '../lib/constants';
 
@@ -37,19 +38,19 @@ const mailto = acquisitionMailto();
             Domain available for acquisition
           </p>
           <h2
-            class="font-display text-3xl sm:text-4xl tracking-tight leading-tight text-white"
+            class="font-display text-2xl sm:text-3xl md:text-4xl tracking-tight leading-tight text-white"
           >
             Acquire <span class="gradient-text">azsoldnotice.com</span>
           </h2>
           <p class="text-slate-400 max-w-xl text-sm md:text-base leading-relaxed">
-            A premium, exact-match geo-keyword .com domain positioned at the intersection of Arizona's explosive real estate growth and increasing demand for transparent sold data. For serious buyers and strategic acquirers. Confidential inquiries welcome — flexible transfer and escrow options available.
+            A premium, exact-match geo-keyword .com domain positioned at the intersection of Arizona's explosive real estate growth and increasing demand for transparent sold data. For serious buyers and strategic acquirers. Buy-it-now <strong class="text-white font-semibold">{DOMAIN_PRICE_DISPLAY}</strong>, or make an offer — confidential inquiries welcome, with flexible transfer and escrow options.
           </p>
         </div>
 
         <div class="md:col-span-5 flex flex-col sm:flex-row md:flex-col gap-4 md:items-end">
           <a
             href={mailto}
-            class="group w-full md:w-auto text-center px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white font-extrabold rounded-2xl transition-all shadow-[0_0_40px_rgba(15,118,110,0.25)] flex items-center justify-center gap-2"
+            class="group w-full md:w-auto text-center px-6 sm:px-8 py-4 bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base rounded-2xl transition-all shadow-[0_0_40px_rgba(15,118,110,0.25)] flex items-center justify-center gap-2"
           >
             <span>Request acquisition terms</span>
             <svg
@@ -77,9 +78,22 @@ const mailto = acquisitionMailto();
 
   <!-- Legal + meta -->
   <div class="max-w-screen-xl mx-auto px-6 pb-12">
+    <!-- Quick links (internal linking + crawl paths) -->
+    <nav
+      aria-label="Footer"
+      class="flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-8 text-xs font-medium"
+    >
+      <a href="/" class="text-slate-300 hover:text-teal-400 transition-colors">Home</a>
+      <a href="/#value" class="text-slate-300 hover:text-teal-400 transition-colors">Why This Domain</a>
+      <a href="/#usecases" class="text-slate-300 hover:text-teal-400 transition-colors">Perfect For</a>
+      <a href="/#opportunity" class="text-slate-300 hover:text-teal-400 transition-colors">Market Opportunity</a>
+      <a href="/#faq" class="text-slate-300 hover:text-teal-400 transition-colors">Buyer FAQ</a>
+      <a href={mailto} class="text-teal-400 hover:text-teal-300 transition-colors">Make an Offer</a>
+    </nav>
+
     <p class="text-[11px] leading-relaxed text-slate-400 max-w-4xl border-t border-white/10 pt-8">
       {DISCLAIMER}
-      <span class="block mt-2 text-slate-500">Information current as of June 2026.</span>
+      <span class="block mt-2 text-slate-400">Information current as of September 2026.</span>
     </p>
 
     <div
@@ -88,7 +102,7 @@ const mailto = acquisitionMailto();
       <div>
         Transactions secured via <span class="font-medium text-slate-300">Escrow.com</span> · Premium domain brokerage
       </div>
-      <div class="text-[10px] text-center md:text-right text-slate-500">
+      <div class="text-[10px] text-center md:text-right text-slate-400">
         &copy; {year} {SITE_NAME} · All rights reserved · Clean Title · Ready for Immediate Transfer
       </div>
     </div>

@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { acquisitionMailto } from '../lib/constants';
+import { acquisitionMailto, DOMAIN_PRICE_DISPLAY } from '../lib/constants';
+import { FAQS } from '../lib/faq';
 import { getCollection } from 'astro:content';
 
 const useCases = await getCollection('useCases');
@@ -35,18 +36,26 @@ const mailto = acquisitionMailto();
 
           <!-- Tagline -->
           <p class="max-w-2xl mx-auto text-2xl text-slate-300 font-medium tracking-tight mb-3">
-            The definitive brand for Arizona<br />real estate sold data &amp; intelligence.
+            The definitive brand for Arizona<br class="hidden sm:block" /> real estate sold data &amp; intelligence.
           </p>
 
-          <p class="max-w-lg mx-auto text-lg text-slate-400 mb-10">
+          <p class="max-w-lg mx-auto text-lg text-slate-400 mb-8">
             Short. Exact-match. Highly brandable. Built for proptech, investors, and real estate professionals who need instant credibility in the Arizona market.
           </p>
+
+          <!-- Price -->
+          <div class="inline-flex items-center gap-x-3 px-5 py-2.5 rounded-full border border-teal-600/40 bg-teal-950/40 mb-8">
+            <span class="text-xs uppercase tracking-[1.5px] text-teal-300 font-semibold">Buy-it-now</span>
+            <span class="text-xl font-bold text-white">{DOMAIN_PRICE_DISPLAY}</span>
+            <span class="hidden sm:block h-4 w-px bg-teal-600/50"></span>
+            <span class="hidden sm:block text-sm text-slate-300">or submit an offer</span>
+          </div>
 
           <!-- Hero CTAs -->
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href={mailto}
-              class="group w-full sm:w-auto px-9 py-4 bg-teal-600 hover:bg-teal-700 active:bg-teal-800 transition-all text-white font-semibold text-base rounded-3xl flex items-center justify-center gap-x-3 shadow-lg shadow-teal-900/20"
+              class="group w-full sm:w-auto px-9 py-4 bg-teal-700 hover:bg-teal-800 active:bg-teal-900 transition-all text-white font-semibold text-base rounded-3xl flex items-center justify-center gap-x-3 shadow-lg shadow-teal-900/20"
             >
               <span>Make an Offer</span>
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -162,7 +171,7 @@ const mailto = acquisitionMailto();
                     </svg>
                   </div>
                   <div>
-                    <h4 class="font-semibold text-lg text-slate-800">{uc.data.title}</h4>
+                    <h3 class="font-semibold text-lg text-slate-800">{uc.data.title}</h3>
                     <p class="text-sm text-slate-600 mt-1.5">{uc.data.description}</p>
                   </div>
                 </div>
@@ -209,7 +218,7 @@ const mailto = acquisitionMailto();
 
         <div class="lg:col-span-5 mt-10 lg:mt-0">
           <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
-            <div class="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">KEY ADVANTAGES</div>
+            <div class="text-xs uppercase tracking-widest text-teal-700 font-semibold mb-4">KEY ADVANTAGES</div>
             <div class="space-y-5 text-sm">
               <div class="flex gap-4">
                 <div class="font-mono text-teal-700 w-5 flex-shrink-0">01</div>
@@ -288,23 +297,55 @@ const mailto = acquisitionMailto();
           <div class="mx-auto w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-5">
             <span class="font-display text-3xl font-bold">1</span>
           </div>
-          <h4 class="font-semibold text-xl mb-2 tracking-tight">Submit Your Offer</h4>
+          <h3 class="font-semibold text-xl mb-2 tracking-tight">Submit Your Offer</h3>
           <p class="text-sm text-slate-600 px-3">Use our secure inquiry process. All serious offers are reviewed promptly. We can also discuss a Buy-It-Now price.</p>
         </div>
         <div class="text-center">
           <div class="mx-auto w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-5">
             <span class="font-display text-3xl font-bold">2</span>
           </div>
-          <h4 class="font-semibold text-xl mb-2 tracking-tight">Secure Escrow</h4>
-          <p class="text-sm text-slate-600 px-3">We use trusted escrow services (Escrow.com) to protect both parties. Funds are held safely until transfer completes.</p>
+          <h3 class="font-semibold text-xl mb-2 tracking-tight">Secure Escrow</h3>
+          <p class="text-sm text-slate-600 px-3">We use <a href="https://www.escrow.com" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-semibold underline underline-offset-4 hover:text-teal-800">Escrow.com</a> to protect both parties. Funds are held safely until the transfer completes.</p>
         </div>
         <div class="text-center">
           <div class="mx-auto w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-5">
             <span class="font-display text-3xl font-bold">3</span>
           </div>
-          <h4 class="font-semibold text-xl mb-2 tracking-tight">Instant Transfer</h4>
+          <h3 class="font-semibold text-xl mb-2 tracking-tight">Instant Transfer</h3>
           <p class="text-sm text-slate-600 px-3">Domain is pushed to your registrar account (Namecheap, GoDaddy, Cloudflare, etc.) usually within 24–48 hours after payment clears.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-white border-t border-slate-100 py-16 md:py-20">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-10">
+          <div class="uppercase text-teal-700 tracking-[2px] text-xs font-semibold mb-2">BUYER FAQ</div>
+          <h2 class="section-header tracking-tighter text-slate-950">Questions about buying<br class="hidden sm:block" /> azsoldnotice.com.</h2>
+        </div>
+
+        <dl class="border-t border-b border-slate-200 divide-y divide-slate-200">
+          {
+            FAQS.map((f) => (
+              <div class="py-5">
+                <dt class="font-semibold text-lg text-slate-900 tracking-tight">{f.question}</dt>
+                <dd class="mt-2 text-slate-600 leading-relaxed">{f.answer}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <p class="mt-6 text-sm text-slate-600">
+          Still have questions?
+          <a
+            href={mailto}
+            class="text-teal-700 font-semibold underline underline-offset-4 hover:text-teal-800"
+          >
+            Email sales@desertrich.com
+          </a>
+          — every serious inquiry gets a reply within 24 hours.
+        </p>
       </div>
     </section>
 
@@ -313,8 +354,10 @@ const mailto = acquisitionMailto();
       <div class="max-w-3xl mx-auto px-6 text-center">
         <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold tracking-widest mb-6">READY TO BUILD THE FUTURE OF ARIZONA REAL ESTATE DATA?</div>
 
-        <h2 class="text-4xl md:text-5xl font-display font-semibold tracking-tighter mb-4 text-slate-950">Own azsoldnotice.com today.</h2>
-        <p class="text-xl text-slate-600 max-w-md mx-auto">This premium domain will not stay available for long. Secure it before your competitor does.</p>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-semibold tracking-tighter mb-4 text-slate-950">Own azsoldnotice.com today.</h2>
+        <p class="text-xl text-slate-600 max-w-lg mx-auto">
+          Buy-it-now <strong class="text-slate-900">{DOMAIN_PRICE_DISPLAY}</strong> — escrow-protected, transferred in 24–48 hours. This premium domain will not stay available for long.
+        </p>
 
         <div class="mt-9 flex flex-col sm:flex-row justify-center gap-4">
           <a
@@ -351,10 +394,10 @@ const mailto = acquisitionMailto();
     navigator.clipboard.writeText('azsoldnotice.com').then(() => {
       const originalHTML = copyBtn.innerHTML;
       copyBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copied!</span>';
-      copyBtn.classList.add('text-emerald-600');
+      copyBtn.classList.add('text-teal-700');
       setTimeout(() => {
         copyBtn.innerHTML = originalHTML;
-        copyBtn.classList.remove('text-emerald-600');
+        copyBtn.classList.remove('text-teal-700');
       }, 2000);
     });
   });
