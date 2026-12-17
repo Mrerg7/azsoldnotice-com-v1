@@ -5,7 +5,7 @@ import {
   OG_IMAGE_URL,
   LOGO_IMAGE_URL,
   ACQUISITION_EMAIL,
-  DOMAIN_PRICE_USD,
+  DOMAIN_PRICE_USD
 } from '../lib/constants';
 import { FAQS } from '../lib/faq';
 
@@ -29,7 +29,7 @@ const graph = {
       name: SITE_NAME,
       description,
       inLanguage: 'en-US',
-      publisher: { '@id': organizationId },
+      publisher: { '@id': organizationId }
     },
     {
       '@type': 'WebPage',
@@ -40,7 +40,7 @@ const graph = {
       inLanguage: 'en-US',
       isPartOf: { '@id': websiteId },
       primaryImageOfPage: { '@id': imageId },
-      about: { '@id': productId },
+      about: { '@id': productId }
     },
     {
       '@type': 'ImageObject',
@@ -49,7 +49,7 @@ const graph = {
       contentUrl: OG_IMAGE_URL,
       width: 1200,
       height: 630,
-      caption: `${SITE_NAME} — premium Arizona real estate domain for sale`,
+      caption: `${SITE_NAME} — premium Arizona real estate domain for sale`
     },
     {
       '@type': 'Organization',
@@ -61,72 +61,28 @@ const graph = {
         '@type': 'ImageObject',
         url: LOGO_IMAGE_URL,
         width: 512,
-        height: 512,
+        height: 512
       },
-      description,
+      description
     },
     {
-      '@type': 'Product',
+      "@type": "Thing",
       '@id': productId,
       name: 'azsoldnotice.com domain name',
       description:
         'Premium domain for Arizona real estate sold notice data, investor alerts, and proptech solutions. A rare, high-value geo-keyword domain ready for immediate transfer.',
       category: 'Domain Name',
       image: [OG_IMAGE_URL],
-      brand: {
-        '@type': 'Brand',
-        name: 'azsoldnotice.com',
-      },
-      sku: 'azsoldnotice.com',
-      offers: {
-        '@id': offerId,
-      },
+      sku: 'azsoldnotice.com'
     },
     {
-      '@type': 'Offer',
+      "@type": "Thing",
       '@id': offerId,
       url: SITE_URL,
       priceCurrency: 'USD',
       price: DOMAIN_PRICE_USD,
-      availability: 'https://schema.org/InStock',
       priceValidUntil: '2027-09-25',
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@id': organizationId },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '0.00',
-          currency: 'USD',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 1,
-            unitCode: 'd',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 1,
-            unitCode: 'd',
-          },
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'US',
-        },
-      },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-        applicableCountry: 'US',
-        merchantReturnDays: 0,
-      },
+      itemCondition: 'https://schema.org/NewCondition'
     },
     {
       '@type': 'FAQPage',
@@ -136,11 +92,11 @@ const graph = {
         name: f.question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: f.answer,
-        },
-      })),
-    },
-  ],
+          text: f.answer
+        }
+      }))
+    }
+  ]
 };
 ---
 
