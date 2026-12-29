@@ -5,7 +5,6 @@ import {
   SITE_NAME,
   OG_IMAGE_URL,
   LOGO_IMAGE_URL,
-  DOMAIN_PRICE_DISPLAY,
   acquisitionMailto,
 } from '../lib/constants';
 
@@ -17,7 +16,7 @@ interface Props {
 
 const {
   title = `${SITE_NAME} • Premium Arizona Real Estate Domain For Sale`,
-  description = 'Own azsoldnotice.com — the exact-match .com domain for Arizona sold-data, investor alerts, and proptech. Buy-it-now $14,997, escrow-protected transfer.',
+  description = 'Own azsoldnotice.com — the exact-match .com domain for Arizona sold-data, investor alerts, and proptech. Serious offers considered, escrow-protected transfer.',
   noindex = false,
 } = Astro.props;
 
@@ -103,7 +102,7 @@ const stickyMailto = acquisitionMailto();
           azsoldnotice.com
         </div>
         <div class="text-sm font-semibold text-slate-900 leading-tight">
-          {DOMAIN_PRICE_DISPLAY} <span class="font-normal text-slate-500">BIN</span>
+          Serious offers considered
         </div>
       </div>
       <a

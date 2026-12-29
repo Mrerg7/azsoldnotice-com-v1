@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { acquisitionMailto, DOMAIN_PRICE_DISPLAY } from '../lib/constants';
+import { acquisitionMailto } from '../lib/constants';
 import { FAQS } from '../lib/faq';
 import { getCollection } from 'astro:content';
 
@@ -45,10 +45,8 @@ const mailto = acquisitionMailto();
 
           <!-- Price -->
           <div class="inline-flex items-center gap-x-3 px-5 py-2.5 rounded-full border border-teal-600/40 bg-teal-950/40 mb-8">
-            <span class="text-xs uppercase tracking-[1.5px] text-teal-300 font-semibold">Buy-it-now</span>
-            <span class="text-xl font-bold text-white">{DOMAIN_PRICE_DISPLAY}</span>
-            <span class="hidden sm:block h-4 w-px bg-teal-600/50"></span>
-            <span class="hidden sm:block text-sm text-slate-300">or submit an offer</span>
+            <span class="text-xs uppercase tracking-[1.5px] text-teal-300 font-semibold">Domain for sale</span>
+            <span class="text-xl font-bold text-white">Serious offers considered</span>
           </div>
 
           <!-- Hero CTAs -->
@@ -298,14 +296,14 @@ const mailto = acquisitionMailto();
             <span class="font-display text-3xl font-bold">1</span>
           </div>
           <h3 class="font-semibold text-xl mb-2 tracking-tight">Submit Your Offer</h3>
-          <p class="text-sm text-slate-600 px-3">Use our secure inquiry process. All serious offers are reviewed promptly. We can also discuss a Buy-It-Now price.</p>
+          <p class="text-sm text-slate-600 px-3">Use our secure inquiry process. Serious offers considered, and every inquiry is reviewed promptly.</p>
         </div>
         <div class="text-center">
           <div class="mx-auto w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-5">
             <span class="font-display text-3xl font-bold">2</span>
           </div>
           <h3 class="font-semibold text-xl mb-2 tracking-tight">Secure Escrow</h3>
-          <p class="text-sm text-slate-600 px-3">We use <a href="https://www.escrow.com" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-semibold underline underline-offset-4 hover:text-teal-800">Escrow.com</a> to protect both parties. Funds are held safely until the transfer completes.</p>
+          <p class="text-sm text-slate-600 px-3">The sale closes through an escrow provider chosen by buyer and seller to protect both parties. Funds are held safely until the transfer completes.</p>
         </div>
         <div class="text-center">
           <div class="mx-auto w-14 h-14 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mb-5">
@@ -356,7 +354,7 @@ const mailto = acquisitionMailto();
 
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-semibold tracking-tighter mb-4 text-slate-950">Own azsoldnotice.com today.</h2>
         <p class="text-xl text-slate-600 max-w-lg mx-auto">
-          Buy-it-now <strong class="text-slate-900">{DOMAIN_PRICE_DISPLAY}</strong> — escrow-protected, transferred in 24–48 hours. This premium domain will not stay available for long.
+          Serious offers considered — escrow-protected, transferred in 24–48 hours. This premium domain will not stay available for long.
         </p>
 
         <div class="mt-9 flex flex-col sm:flex-row justify-center gap-4">

@@ -5,12 +5,11 @@ import {
   OG_IMAGE_URL,
   LOGO_IMAGE_URL,
   ACQUISITION_EMAIL,
-  DOMAIN_PRICE_USD
 } from '../lib/constants';
 import { FAQS } from '../lib/faq';
 
 const description =
-  'Own azsoldnotice.com — the exact-match .com domain for Arizona sold-data, investor alerts, and proptech. Buy-it-now $14,997, escrow-protected transfer.';
+  'Own azsoldnotice.com — the exact-match .com domain for Arizona sold-data, investor alerts, and proptech. Serious offers considered, escrow-protected transfer.';
 
 const websiteId = `${SITE_URL}/#website`;
 const webPageId = `${SITE_URL}/#webpage`;
@@ -74,15 +73,6 @@ const graph = {
       category: 'Domain Name',
       image: [OG_IMAGE_URL],
       sku: 'azsoldnotice.com'
-    },
-    {
-      "@type": "Thing",
-      '@id': offerId,
-      url: SITE_URL,
-      priceCurrency: 'USD',
-      price: DOMAIN_PRICE_USD,
-      priceValidUntil: '2027-09-25',
-      itemCondition: 'https://schema.org/NewCondition'
     },
     {
       '@type': 'FAQPage',

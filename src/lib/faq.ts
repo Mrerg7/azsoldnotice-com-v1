@@ -6,9 +6,9 @@ export interface Faq {
 /** Single source of truth — rendered on-page and as FAQPage structured data. */
 export const FAQS: Faq[] = [
   {
-    question: 'How much does azsoldnotice.com cost?',
+    question: 'How do I make an offer on azsoldnotice.com?',
     answer:
-      'The buy-it-now price is $14,997 USD. Serious offers are also reviewed — use any Make an Offer link on this page to contact us, and we respond to every serious inquiry within 24 hours.',
+      'azsoldnotice.com is offered on an offer-only basis. Serious offers considered — use any Make an Offer link on this page to contact us, and we respond to every serious inquiry within 24 hours.',
   },
   {
     question: 'What is azsoldnotice.com good for?',
@@ -18,7 +18,7 @@ export const FAQS: Faq[] = [
   {
     question: 'How do I buy a domain name safely?',
     answer:
-      'Every purchase is completed through Escrow.com. Your payment is held securely by the escrow provider while the domain is transferred, and funds are only released once the transfer is confirmed.',
+      'Every purchase is completed through an escrow provider chosen by buyer and seller. Your payment is held securely by the escrow provider while the domain is transferred, and funds are only released once the transfer is confirmed.',
   },
   {
     question: 'How long does a domain transfer take?',
@@ -26,9 +26,9 @@ export const FAQS: Faq[] = [
       'Most transfers complete within 24 to 48 hours after payment clears. The domain is pushed directly to your registrar account at Namecheap, GoDaddy, Cloudflare, Porkbun, or any other ICANN-accredited registrar.',
   },
   {
-    question: 'Can I pay for the domain in installments?',
+    question: 'What is included in the sale?',
     answer:
-      'Yes. Escrow.com installment plans can be arranged for qualified buyers. Mention your preferred structure in your inquiry and we will send terms that protect both parties.',
+      'The sale is for the azsoldnotice.com domain name only. Once an offer is accepted, the transfer is completed through an escrow provider chosen by buyer and seller.',
   },
   {
     question: 'Why is azsoldnotice.com valuable for Arizona real estate?',
